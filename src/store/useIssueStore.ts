@@ -30,6 +30,7 @@ type IssueStore = {
   pollingInterval: number;
   setPollingInterval: (ms: number) => void;
   recentUpdates: Record<string, IssueUpdate>;
+  updateError?: string | null;
 };
 
 export const useIssueStore = create<IssueStore>((set, get) => ({
@@ -71,6 +72,10 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
         issues: state.issues.map((i) => (i.id === id ? current : i)),
       }));
       clearTimeout(timeoutId);
+      set({ updateError: 'Failed to update issue. Please try again.' });
+      setTimeout(() => {
+        set({ updateError: null });
+      }, 10000)
       return;
     }
 

@@ -15,6 +15,7 @@ const Board: React.FC = () => {
   const lastSync = useIssueStore((s) => s.lastSync);
   const searchTerm = useIssueStore((s) => s.searchTerm);
   const filters = useIssueStore((s) => s.filters);
+  const updateError = useIssueStore((s) => s.updateError);
   
   const { isLoading } = usePollingForIssues();
 
@@ -86,6 +87,11 @@ const handleDragEnd = (event: DragEndEvent) => {
         </div>
       </div>
       <Sidebar />
+      {updateError && (
+  <div className="toast-container">
+    <div className="toast">{updateError}</div>
+  </div>
+)}
     </div>
   );
 };
