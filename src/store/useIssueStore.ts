@@ -36,7 +36,7 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
   issues: [],
   setIssues: (issues) => set({ issues }),
 
-  updateIssue: (id, updatedFields) => {
+  updateIssue: async (id, updatedFields) => {
     const current = get().issues.find((i) => i.id === id);
     if (!current) return;
 
@@ -49,7 +49,16 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
       set({ lastUpdate: undefined }); // clear rollback after 5s
     }, 5000);
 
-    mockUpdateIssue(id, updatedFields);
+    try {
+      await mockUpdateIssue(id, updatedFields);
+    } catch (error) {
+      console.error("Failed to update issue:", error);
+      set((state) => ({
+        issues: state.issues.map((i) => (i.id === id ? current : i)),
+      }));
+      clearTimeout(timeoutId);
+      return;
+    }
 
     set({ lastUpdate: { id, previous: current, timeoutId } });
   },

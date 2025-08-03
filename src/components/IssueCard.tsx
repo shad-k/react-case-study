@@ -1,4 +1,6 @@
 import React from 'react';
+import { useDraggable } from '@dnd-kit/core';
+
 import { Issue } from '../types';
 import { useIssueStore } from '../store/useIssueStore';
 
@@ -9,9 +11,25 @@ type Props = {
 
 const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
   const moveIssue = useIssueStore((s) => s.moveIssue);
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
+    id: issue.id,
+  });
+
+  const style: React.CSSProperties = transform
+    ? {
+        transform: `translate(${transform.x}px, ${transform.y}px)`,
+        zIndex: 5,
+        position: 'relative',
+      }
+    : {};
 
   return (
-    <div className="issue-card">
+    <div
+      ref={canEdit ? setNodeRef : undefined}
+      style={style}
+      {...(canEdit ? { ...listeners, ...attributes } : {})}
+      className="issue-card"
+    >
       <div className="issue-card-title">{issue.title}</div>
       <div className="issue-card-info">Assignee: {issue.assignee}</div>
       <div className="issue-card-info">Severity: {issue.severity}</div>

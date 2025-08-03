@@ -99,3 +99,16 @@ body {
 .sync-time {
   color: #28a745;
 }
+
+.issue-card:hover {
+  background-color: #f5faff;
+  cursor: grab;
+}
+
+.issue-column {
+  transition: background 0.3s;
+}
+
+.issue-column:hover {
+  background-color: #f0f8ff;
+}
