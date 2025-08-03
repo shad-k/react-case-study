@@ -3,6 +3,7 @@ import { useDraggable } from '@dnd-kit/core';
 
 import { Issue } from '../types';
 import { useIssueStore } from '../store/useIssueStore';
+import { Link, useNavigate } from 'react-router-dom';
 
 type Props = {
   issue: Issue;
@@ -13,6 +14,7 @@ const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
   const { attributes, listeners, setNodeRef, transform } = useDraggable({
     id: issue.id,
   });
+  const navigate = useNavigate();
 
   const undoUpdate = useIssueStore((s) => s.undoUpdate);
   const recentUpdates = useIssueStore((s) => s.recentUpdates);
@@ -25,6 +27,10 @@ const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
         position: 'relative',
       }
     : {};
+  
+  const navigateToDetailPage = () => {
+    navigate(`/issue/${issue.id}`);
+  };
 
   return (
     <div
@@ -38,20 +44,27 @@ const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
       <div className="issue-card-info">Severity: {issue.severity}</div>
       <div className="issue-card-tags">{issue.tags.map(t => `#${t}`).join(', ')}</div>
 
-      {canEdit && isRecentlyUpdated && (
         <div className="issue-card-actions">
-          <button
-            className="button undo-button"
-            onClickCapture={(e) => {
-              e.stopPropagation();
-              undoUpdate(issue.id);
-            }}
-            onPointerDown={(e) => e.stopPropagation()}
-          >
-            Undo
+          <button onClickCapture={(e) => {
+            e.stopPropagation();
+            navigateToDetailPage();
+          }}
+          onPointerDown={(e) => e.stopPropagation()} className="button view-button">
+            View Details
           </button>
+          {canEdit && isRecentlyUpdated && (
+              <button
+                className="button undo-button"
+                onClickCapture={(e) => {
+                  e.stopPropagation();
+                  undoUpdate(issue.id);
+                }}
+                onPointerDown={(e) => e.stopPropagation()}
+              >
+                Undo
+              </button>
+          )}
         </div>
-      )}
     </div>
   );
 };

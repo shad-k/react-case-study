@@ -17,3 +17,14 @@ export const mockUpdateIssue = (issueId: string, updates: any) => {
         }, 500);
     });
 };
+
+export const mockFetchIssueById = (issueId: string) => {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            import('../data/issues.json').then(module => {
+                const issue = module.default.find((i: any) => i.id === issueId);
+                resolve(issue);
+            });
+        }, 500);
+    });
+};

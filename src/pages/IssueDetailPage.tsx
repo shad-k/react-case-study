@@ -1,7 +1,6 @@
 import React from 'react';
-import {useParams} from 'react-router-dom';
+import IssueDetail from '../components/IssueDetail';
 
 export const IssueDetailPage = () => {
-    const {id} = useParams();
-    return <div style={{padding: '1rem'}}>TODO: Implement detail view for issue #{id}</div>;
+    return <div style={{padding: '1rem'}}><IssueDetail /></div>;
 };

@@ -52,7 +52,7 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
   updateIssue: async (id, updatedFields) => {
     const current = get().issues.find((i) => i.id === id);
     if (!current) return;
-
+    console.log(`Updating issue ${id} with fields:`, updatedFields);
     const updated = { ...current, ...updatedFields };
     set((state) => ({
       issues: state.issues.map((i) => (i.id === id ? updated : i)),
