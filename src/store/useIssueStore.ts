@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { Issue } from '../types';
-import { mockFetchIssues, mockUpdateIssue } from '../utils/api';
+import { mockUpdateIssue } from '../utils/api';
 
 type Filters = {
   assignee?: string;
@@ -8,9 +8,9 @@ type Filters = {
 };
 
 type IssueUpdate = {
-  id: string;
   previous: Issue;
   timeoutId: NodeJS.Timeout;
+  timestamp?: number;
 };
 
 type IssueStore = {
@@ -18,7 +18,7 @@ type IssueStore = {
   setIssues: (issues: Issue[]) => void;
   updateIssue: (id: string, updatedFields: Partial<Issue>) => void;
   moveIssue: (id: string, newStatus: Issue['status']) => void;
-  undoUpdate: () => void;
+  undoUpdate: (id: string) => void;
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   filters: Filters;
@@ -29,7 +29,7 @@ type IssueStore = {
   setLastSync: (date: Date) => void;
   pollingInterval: number;
   setPollingInterval: (ms: number) => void;
-  lastUpdate?: IssueUpdate;
+  recentUpdates: Record<string, IssueUpdate>;
 };
 
 export const useIssueStore = create<IssueStore>((set, get) => ({
@@ -46,7 +46,9 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
     }));
 
     const timeoutId = setTimeout(() => {
-      set({ lastUpdate: undefined }); // clear rollback after 5s
+      const updates = { ...get().recentUpdates };
+      delete updates[id];
+      set({ recentUpdates: updates });
     }, 5000);
 
     try {
@@ -60,24 +62,36 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
       return;
     }
 
-    set({ lastUpdate: { id, previous: current, timeoutId } });
+    set((state) => ({
+      recentUpdates: {
+        ...state.recentUpdates,
+        [id]: {
+          previous: current,
+          timeoutId,
+          timestamp: Date.now(),
+        },
+      },
+    }));
   },
 
   moveIssue: (id, newStatus) => {
     get().updateIssue(id, { status: newStatus });
   },
 
-  undoUpdate: () => {
-    const update = get().lastUpdate;
-    if (update) {
-      clearTimeout(update.timeoutId);
-      set((state) => ({
-        issues: state.issues.map((i) =>
-          i.id === update.id ? update.previous : i
-        ),
-        lastUpdate: undefined,
-      }));
-    }
+  undoUpdate: (id) => {
+    const update = get().recentUpdates[id];
+    if (!update) return;
+
+    clearTimeout(update.timeoutId);
+
+    set((state) => ({
+      issues: state.issues.map((i) =>
+        i.id === id ? update.previous : i
+      ),
+      recentUpdates: Object.fromEntries(
+        Object.entries(state.recentUpdates).filter(([k]) => k !== id)
+      ),
+    }));
   },
 
   searchTerm: '',
@@ -103,4 +117,6 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
     localStorage.setItem('pollingInterval', ms.toString());
     set({ pollingInterval: ms });
   },
+
+  recentUpdates: {},
 }));

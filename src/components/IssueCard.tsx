@@ -10,10 +10,13 @@ type Props = {
 };
 
 const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
-  const moveIssue = useIssueStore((s) => s.moveIssue);
   const { attributes, listeners, setNodeRef, transform } = useDraggable({
     id: issue.id,
   });
+
+  const undoUpdate = useIssueStore((s) => s.undoUpdate);
+  const recentUpdates = useIssueStore((s) => s.recentUpdates);
+  const isRecentlyUpdated = !!recentUpdates[issue.id];
 
   const style: React.CSSProperties = transform
     ? {
@@ -33,21 +36,20 @@ const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
       <div className="issue-card-title">{issue.title}</div>
       <div className="issue-card-info">Assignee: {issue.assignee}</div>
       <div className="issue-card-info">Severity: {issue.severity}</div>
-      <div className="issue-card-tags">{issue.tags.join(', #')}</div>
+      <div className="issue-card-tags">{issue.tags.map(t => `#${t}`).join(', ')}</div>
 
-      {canEdit && (
+      {canEdit && isRecentlyUpdated && (
         <div className="issue-card-actions">
-          {['Backlog', 'In Progress', 'Done']
-            .filter((s) => s !== issue.status)
-            .map((status) => (
-              <button
-                key={status}
-                onClick={() => moveIssue(issue.id, status as any)}
-                className="button"
-              >
-                Move to {status}
-              </button>
-            ))}
+          <button
+            className="button undo-button"
+            onClickCapture={(e) => {
+              e.stopPropagation();
+              undoUpdate(issue.id);
+            }}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            Undo
+          </button>
         </div>
       )}
     </div>
