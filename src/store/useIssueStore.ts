@@ -129,7 +129,6 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
   setLastSync: (date) => set({ lastSync: date }),
 
   pollingInterval: parseInt(localStorage.getItem('pollingInterval') || '10000'),
-
   setPollingInterval: (ms: number) => {
     localStorage.setItem('pollingInterval', ms.toString());
     set({ pollingInterval: ms });

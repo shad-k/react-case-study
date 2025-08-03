@@ -291,3 +291,49 @@ body {
     transform: translateY(10px);
   }
 }
+
+.settings-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.settings-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-label {
+  font-weight: 500;
+}
+
+.settings-button {
+  width: fit-content;
+}
+
+.settings-button:disabled {
+  background-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.success-toast {
+  background-color: #e6ffe6;
+  color: #2d702d;
+  border: 1px solid #a3d8a3;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  animation: fadeInOut 2s ease forwards;
+}
