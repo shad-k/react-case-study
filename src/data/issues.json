@@ -28,5 +28,105 @@
     "createdAt": "2025-07-07T09:30:00Z",
     "assignee": "carol",
     "tags": ["ui"]
+  },
+  {
+    "id": "4",
+    "title": "Update user profile page",
+    "status": "Backlog",
+    "priority": "medium",
+    "severity": 2,
+    "createdAt": "2025-07-10T14:15:00Z",
+    "assignee": "dave",
+    "tags": ["ui", "feature"]
+  },
+  {
+    "id": "5",
+    "title": "Refactor API endpoints",
+    "status": "Backlog",
+    "priority": "high",
+    "severity": 3,
+    "createdAt": "2025-07-11T11:20:00Z",
+    "assignee": "eve",
+    "tags": ["backend", "refactor"]
+  },
+  {
+    "id": "6",
+    "title": "Add password reset",
+    "status": "Backlog",
+    "priority": "high",
+    "severity": 3,
+    "createdAt": "2025-07-12T08:45:00Z",
+    "assignee": "frank",
+    "tags": ["auth", "feature"]
+  },
+  {
+    "id": "7",
+    "title": "Fix typo in footer",
+    "status": "Backlog",
+    "priority": "low",
+    "severity": 1,
+    "createdAt": "2025-07-13T16:05:00Z",
+    "assignee": "carol",
+    "tags": ["ui", "bug"]
+  },
+  {
+    "id": "8",
+    "title": "Optimize image loading",
+    "status": "Backlog",
+    "priority": "medium",
+    "severity": 2,
+    "createdAt": "2025-07-14T13:30:00Z",
+    "assignee": "heidi",
+    "tags": ["performance"]
+  },
+  {
+    "id": "9",
+    "title": "Add multi-language support",
+    "status": "Backlog",
+    "priority": "high",
+    "severity": 3,
+    "createdAt": "2025-07-15T10:10:00Z",
+    "assignee": "ivan",
+    "tags": ["feature", "i18n"]
+  },
+  {
+    "id": "10",
+    "title": "Implement notifications",
+    "status": "Backlog",
+    "priority": "medium",
+    "severity": 2,
+    "createdAt": "2025-07-16T09:00:00Z",
+    "assignee": "judy",
+    "tags": ["feature", "ui"]
+  },
+  {
+    "id": "11",
+    "title": "Fix broken link on help page",
+    "status": "Backlog",
+    "priority": "low",
+    "severity": 1,
+    "createdAt": "2025-07-17T15:40:00Z",
+    "assignee": "kate",
+    "tags": ["bug", "ui"]
+  },
+  {
+    "id": "12",
+    "title": "Improve accessibility",
+    "status": "Backlog",
+    "priority": "medium",
+    "severity": 2,
+    "createdAt": "2025-07-18T12:25:00Z",
+    "assignee": "leo",
+    "tags": ["accessibility", "feature"]
+  },
+  {
+    "id": "13",
+    "title": "Add search functionality",
+    "status": "Backlog",
+    "priority": "high",
+    "severity": 3,
+    "createdAt": "2025-07-19T11:50:00Z",
+    "assignee": "mia",
+    "tags": ["feature", "ui"]
   }
 ]

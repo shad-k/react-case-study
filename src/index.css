@@ -63,6 +63,7 @@ nav {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   min-height: 400px;
   height: 100%;
+  position: relative;
 }
 
 .issue-column h2 {
@@ -403,4 +404,23 @@ body.dark-mode .detail-title {
 
 body.dark-mode .detail-meta p {
   color: #ccc;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 16px;
+}
+
+.page-indicator {
+  color: #666;
+  padding: 0px 8px;
 }
