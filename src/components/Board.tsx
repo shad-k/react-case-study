@@ -7,6 +7,7 @@ import { sortIssues } from '../utils/sort';
 import usePollingForIssues from '../hooks/usePollForIssues';
 import { IssueStatus } from '../types';
 import BoardControls from './BoardControls';
+import Sidebar from './Sidebar';
 
 const Board: React.FC = () => {
   const issues = useIssueStore((s) => s.issues);
@@ -61,27 +62,30 @@ const handleDragEnd = (event: DragEndEvent) => {
   };
 
   return (
-    <div className="board-container">
-      <h1 className="board-title">Issue Board</h1>
-      <BoardControls />
-      <DndContext onDragEnd={handleDragEnd}>
-        <div className="board-columns">
-          <IssueColumn title="Backlog" issues={grouped['Backlog']} />
-          <IssueColumn title="In Progress" issues={grouped['In Progress']} />
-          <IssueColumn title="Done" issues={grouped['Done']} />
+    <div className="board-layout">
+      <div className="board-main">
+        <h1 className="board-title">Issue Board</h1>
+        <BoardControls />
+        <DndContext onDragEnd={handleDragEnd}>
+          <div className="board-columns">
+            <IssueColumn title="Backlog" issues={grouped['Backlog']} />
+            <IssueColumn title="In Progress" issues={grouped['In Progress']} />
+            <IssueColumn title="Done" issues={grouped['Done']} />
+          </div>
+        </DndContext>
+        <div className="sync-status">
+          {isLoading ? (
+            <span className="sync-loading">Fetching latest issues...</span>
+          ) : (
+            lastSync && (
+              <span className="sync-time">
+                Last synced at {lastSync.toLocaleTimeString()}
+              </span>
+            )
+          )}
         </div>
-      </DndContext>
-      <div className="sync-status">
-        {isLoading ? (
-          <span className="sync-loading">Fetching latest issues...</span>
-        ) : (
-          lastSync && (
-            <span className="sync-time">
-              Last synced at {lastSync.toLocaleTimeString()}
-            </span>
-          )
-        )}
       </div>
+      <Sidebar />
     </div>
   );
 };

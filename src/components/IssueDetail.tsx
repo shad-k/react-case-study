@@ -17,12 +17,14 @@ const IssueDetail: React.FC = () => {
   useEffect(() => {
     if(id && !currentIssue) {
       (async () => {
-        const issue: Issue = await (mockFetchIssueById(id) as Promise<Issue>);
-        if (issue) addRecentIssue(issue.id);
-        setIssue(issue);
+        const fetchedIssue: Issue = await (mockFetchIssueById(id) as Promise<Issue>);
+        if (fetchedIssue) addRecentIssue(fetchedIssue.id);
+        setIssue(fetchedIssue);
       })()
+    } else if(issue) {
+      addRecentIssue(issue.id);
     }
-  }, [id, addRecentIssue, currentIssue]);
+  }, [id, addRecentIssue, currentIssue, issue]);
 
   if(issue === null) {
     return (
