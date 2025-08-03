@@ -88,7 +88,10 @@ body {
 .sync-status {
   font-size: 13px;
   margin-bottom: 12px;
+  margin-top: 12px;
   color: #555;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .sync-loading {
@@ -111,4 +114,17 @@ body {
 
 .issue-column:hover {
   background-color: #f0f8ff;
+}
+
+.board-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.input {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }

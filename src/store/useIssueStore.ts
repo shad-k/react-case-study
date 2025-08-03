@@ -34,7 +34,20 @@ type IssueStore = {
 
 export const useIssueStore = create<IssueStore>((set, get) => ({
   issues: [],
-  setIssues: (issues) => set({ issues }),
+  setIssues: (issues) => {
+    // This is required to persist status changes during the session
+    // and to ensure that the status is not lost when updating issues.
+    const currentIssues = get().issues;
+    const updatedIssues = issues.map((issue) => {
+      const existingIssue = currentIssues.find((i) => i.id === issue.id);
+      if (existingIssue) {
+        return { ...existingIssue, ...issue, status: existingIssue.status };
+      }
+      return issue;
+    });
+
+    set({ issues: updatedIssues })
+  },
 
   updateIssue: async (id, updatedFields) => {
     const current = get().issues.find((i) => i.id === id);

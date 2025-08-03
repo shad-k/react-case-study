@@ -6,27 +6,46 @@ import IssueColumn from './IssueColumn';
 import { sortIssues } from '../utils/sort';
 import usePollingForIssues from '../hooks/usePollForIssues';
 import { IssueStatus } from '../types';
+import BoardControls from './BoardControls';
 
 const Board: React.FC = () => {
   const issues = useIssueStore((s) => s.issues);
   const moveIssue = useIssueStore((s) => s.moveIssue);
   const lastSync = useIssueStore((s) => s.lastSync);
+  const searchTerm = useIssueStore((s) => s.searchTerm);
+  const filters = useIssueStore((s) => s.filters);
   
   const { isLoading } = usePollingForIssues();
 
   const grouped = useMemo(() => {
-    const issueGroups = {
-    Backlog: [] as typeof issues,
-    'In Progress': [] as typeof issues,
-    Done: [] as typeof issues,
-  };
+    const filteredIssues = issues
+      .filter((i) => {
+        const matchesSearch =
+          i.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          i.tags.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
 
-  issues.sort(sortIssues).forEach((i) => {
-    issueGroups[i.status].push(i);
-  });
+        const matchesAssignee =
+          !filters.assignee || i.assignee === filters.assignee;
+
+        const matchesSeverity =
+          !filters.severity || i.severity === filters.severity;
+
+        return matchesSearch && matchesAssignee && matchesSeverity;
+      })
+      .sort(sortIssues);
+
+    const issueGroups = {
+      Backlog: [] as typeof issues,
+      'In Progress': [] as typeof issues,
+      Done: [] as typeof issues,
+    };
+
+    filteredIssues.forEach((i) => {
+      issueGroups[i.status].push(i);
+    });
     return issueGroups;
   }
-, [issues]);
+, [issues, searchTerm, filters]);
 
 const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -44,6 +63,7 @@ const handleDragEnd = (event: DragEndEvent) => {
   return (
     <div className="board-container">
       <h1 className="board-title">Issue Board</h1>
+      <BoardControls />
       <DndContext onDragEnd={handleDragEnd}>
         <div className="board-columns">
           <IssueColumn title="Backlog" issues={grouped['Backlog']} />
