@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useIssueStore } from '../store/useIssueStore';
 import { currentUser } from '../constants/currentUser';
 import { Issue } from '../types';
 import { mockFetchIssueById } from '../utils/api';
+import useAppStore from '../store/useAppStore';
 
 const IssueDetail: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const issues = useIssueStore((s) => s.issues);
+  const issues = useAppStore((s) => s.issues);
   const currentIssue = issues.find(issue => issue.id === id);
-  const updateIssue = useIssueStore((s) => s.updateIssue);
-  const addRecentIssue = useIssueStore((s) => s.addRecentIssue);
+  const updateIssue = useAppStore((s) => s.updateIssue);
+  const addRecentIssue = useAppStore((s) => s.addRecentIssue);
   const [issue, setIssue] = useState<Issue | null>(currentIssue ?? null);
   
   useEffect(() => {

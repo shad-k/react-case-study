@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useIssueStore } from '../store/useIssueStore';
+import useAppStore from '../store/useAppStore';
 
 const Settings: React.FC = () => {
-  const pollingInterval = useIssueStore((s) => s.pollingInterval);
-  const setPollingInterval = useIssueStore((s) => s.setPollingInterval);
+  const pollingInterval = useAppStore((s) => s.pollingInterval);
+  const setPollingInterval = useAppStore((s) => s.setPollingInterval);
 
   const [value, setValue] = useState(pollingInterval.toString());
   const [saved, setSaved] = useState(true);

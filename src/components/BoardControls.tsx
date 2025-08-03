@@ -1,13 +1,13 @@
 import React from 'react';
-import { useIssueStore } from '../store/useIssueStore';
 import { useMemo } from 'react';
+import useAppStore from '../store/useAppStore';
 
 const BoardControls: React.FC = () => {
-  const searchTerm = useIssueStore((s) => s.searchTerm);
-  const setSearchTerm = useIssueStore((s) => s.setSearchTerm);
-  const filters = useIssueStore((s) => s.filters);
-  const setFilters = useIssueStore((s) => s.setFilters);
-  const issues = useIssueStore((s) => s.issues);
+  const searchTerm = useAppStore((s) => s.searchTerm);
+  const setSearchTerm = useAppStore((s) => s.setSearchTerm);
+  const filters = useAppStore((s) => s.filters);
+  const setFilters = useAppStore((s) => s.setFilters);
+  const issues = useAppStore((s) => s.issues);
 
   const [assignees, severities] = useMemo(
     () => {

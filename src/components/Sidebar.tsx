@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
-import { useIssueStore } from '../store/useIssueStore';
 import { useNavigate } from 'react-router-dom';
+import useAppStore from '../store/useAppStore';
 
 const Sidebar: React.FC = () => {
-  const issues = useIssueStore((s) => s.issues);
-  const recent = useIssueStore((s) => s.recentIssues);
+  const issues = useAppStore((s) => s.issues);
+  const recent = useAppStore((s) => s.recentIssues);
   const navigate = useNavigate();
 
   const recentIssues = useMemo(() => recent

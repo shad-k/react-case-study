@@ -2,8 +2,8 @@ import React from 'react';
 import { useDraggable } from '@dnd-kit/core';
 
 import { Issue } from '../types';
-import { useIssueStore } from '../store/useIssueStore';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import useAppStore from '../store/useAppStore';
 
 type Props = {
   issue: Issue;
@@ -16,8 +16,8 @@ const IssueCard: React.FC<Props> = ({ issue, canEdit }) => {
   });
   const navigate = useNavigate();
 
-  const undoUpdate = useIssueStore((s) => s.undoUpdate);
-  const recentUpdates = useIssueStore((s) => s.recentUpdates);
+  const undoUpdate = useAppStore((s) => s.undoUpdate);
+  const recentUpdates = useAppStore((s) => s.recentUpdates);
   const isRecentlyUpdated = !!recentUpdates[issue.id];
 
   const style: React.CSSProperties = transform

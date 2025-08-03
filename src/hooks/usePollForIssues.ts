@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useIssueStore } from "../store/useIssueStore";
 import { Issue } from "../types";
 import { mockFetchIssues } from "../utils/api";
+import useAppStore from "../store/useAppStore";
 
 const MAX_RETRIES = 5;
 
@@ -10,9 +10,9 @@ const usePollingForIssues = () => {
   const retryCountRef = useRef(0);
   const isRetryingRef = useRef(false);
 
-  const setIssues = useIssueStore((s) => s.setIssues);
-  const pollingInterval = useIssueStore((s) => s.pollingInterval);
-  const setLastSync = useIssueStore((s) => s.setLastSync);
+  const setIssues = useAppStore((s) => s.setIssues);
+  const pollingInterval = useAppStore((s) => s.pollingInterval);
+  const setLastSync = useAppStore((s) => s.setLastSync);
 
   const pollIssues = async () => {
     setIsLoading(true);

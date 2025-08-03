@@ -1,21 +1,21 @@
 import React, { useMemo } from 'react';
 import { DndContext, DragEndEvent } from '@dnd-kit/core';
 
-import { useIssueStore } from '../store/useIssueStore';
 import IssueColumn from './IssueColumn';
 import { sortIssues } from '../utils/sort';
 import usePollingForIssues from '../hooks/usePollForIssues';
 import { IssueStatus } from '../types';
 import BoardControls from './BoardControls';
 import Sidebar from './Sidebar';
+import useAppStore from '../store/useAppStore';
 
 const Board: React.FC = () => {
-  const issues = useIssueStore((s) => s.issues);
-  const moveIssue = useIssueStore((s) => s.moveIssue);
-  const lastSync = useIssueStore((s) => s.lastSync);
-  const searchTerm = useIssueStore((s) => s.searchTerm);
-  const filters = useIssueStore((s) => s.filters);
-  const updateError = useIssueStore((s) => s.updateError);
+  const issues = useAppStore((s) => s.issues);
+  const moveIssue = useAppStore((s) => s.moveIssue);
+  const lastSync = useAppStore((s) => s.lastSync);
+  const searchTerm = useAppStore((s) => s.searchTerm);
+  const filters = useAppStore((s) => s.filters);
+  const updateError = useAppStore((s) => s.updateError);
   
   const { isLoading } = usePollingForIssues();
 

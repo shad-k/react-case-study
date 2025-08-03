@@ -1,39 +1,13 @@
-import { create } from 'zustand';
-import { Issue } from '../types';
+import { StateCreator } from 'zustand';
+import { IssueSlice, SettingsSlice } from '../types';
 import { mockUpdateIssue } from '../utils/api';
 
-type Filters = {
-  assignee?: string;
-  severity?: number;
-};
-
-type IssueUpdate = {
-  previous: Issue;
-  timeoutId: NodeJS.Timeout;
-  timestamp?: number;
-};
-
-type IssueStore = {
-  issues: Issue[];
-  setIssues: (issues: Issue[]) => void;
-  updateIssue: (id: string, updatedFields: Partial<Issue>) => void;
-  moveIssue: (id: string, newStatus: Issue['status']) => void;
-  undoUpdate: (id: string) => void;
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
-  filters: Filters;
-  setFilters: (filters: Filters) => void;
-  recentIssues: string[];
-  addRecentIssue: (id: string) => void;
-  lastSync: Date | null;
-  setLastSync: (date: Date) => void;
-  pollingInterval: number;
-  setPollingInterval: (ms: number) => void;
-  recentUpdates: Record<string, IssueUpdate>;
-  updateError?: string | null;
-};
-
-export const useIssueStore = create<IssueStore>((set, get) => ({
+export const createIssueSlice: StateCreator<
+  IssueSlice & SettingsSlice,
+  [],
+  [],
+  IssueSlice
+> = (set, get) => ({
   issues: [],
   setIssues: (issues) => {
     // This is required to persist status changes during the session
@@ -135,4 +109,4 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
   },
 
   recentUpdates: {},
-}));
+});
