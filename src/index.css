@@ -1,0 +1,101 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.board-container {
+  padding: 24px;
+}
+
+.board-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.board-columns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.issue-column {
+  flex: 1;
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  min-height: 400px;
+}
+
+.issue-column h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.issue-card {
+  background-color: #fefefe;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.issue-card-title {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.issue-card-info {
+  font-size: 14px;
+  color: #555;
+}
+
+.issue-card-tags {
+  font-size: 12px;
+  color: #777;
+  margin-top: 8px;
+}
+
+.issue-card-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.button {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #e6f0ff;
+  color: #004085;
+}
+
+.button:hover {
+  background-color: #d0e7ff;
+}
+
+.sync-status {
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.sync-loading {
+  color: #007bff;
+  font-style: italic;
+}
+
+.sync-time {
+  color: #28a745;
+}

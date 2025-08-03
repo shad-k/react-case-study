@@ -27,7 +27,8 @@ type IssueStore = {
   addRecentIssue: (id: string) => void;
   lastSync: Date | null;
   setLastSync: (date: Date) => void;
-  pollIssues: () => void;
+  pollingInterval: number;
+  setPollingInterval: (ms: number) => void;
   lastUpdate?: IssueUpdate;
 };
 
@@ -87,12 +88,10 @@ export const useIssueStore = create<IssueStore>((set, get) => ({
   lastSync: null,
   setLastSync: (date) => set({ lastSync: date }),
 
-  pollIssues: async () => {
-    try {
-      const data: Issue[] = await (mockFetchIssues() as Promise<Issue[]>);
-      set({ issues: data, lastSync: new Date() });
-    } catch (e) {
-      console.error('Polling error', e);
-    }
+  pollingInterval: parseInt(localStorage.getItem('pollingInterval') || '10000'),
+
+  setPollingInterval: (ms: number) => {
+    localStorage.setItem('pollingInterval', ms.toString());
+    set({ pollingInterval: ms });
   },
 }));
