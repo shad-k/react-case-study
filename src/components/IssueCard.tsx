@@ -1,3 +1,7 @@
+/**
+ * IssueCard component displays a single issue as a draggable card.
+ * Shows issue details, allows navigation to detail page, and supports undo for recent updates.
+ */
 import React from 'react';
 import { useDraggable } from '@dnd-kit/core';
 

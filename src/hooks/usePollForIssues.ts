@@ -1,3 +1,8 @@
+/**
+ * Custom React hook for polling issues from the server at a configurable interval.
+ * Handles exponential backoff on errors and updates Zustand store with latest issues.
+ * Returns loading state for UI feedback.
+ */
 import { useEffect, useRef, useState } from "react";
 import { Issue } from "../types";
 import { mockFetchIssues } from "../utils/api";
@@ -5,6 +10,10 @@ import useAppStore from "../store/useAppStore";
 
 const MAX_RETRIES = 5;
 
+/**
+ * usePollingForIssues hook: polls for issues, updates store, and manages retries.
+ * @returns { isLoading: boolean }
+ */
 const usePollingForIssues = () => {
   const [isLoading, setIsLoading] = useState(false);
   const retryCountRef = useRef(0);

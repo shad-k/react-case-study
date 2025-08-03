@@ -1,3 +1,7 @@
+/**
+ * IssueColumn component renders a single column in the board (e.g., Backlog, In Progress, Done).
+ * Supports drag-and-drop via dnd-kit and displays a list of IssueCards.
+ */
 import React from 'react';
 import { useDroppable } from '@dnd-kit/core';
 

@@ -1,3 +1,8 @@
+/**
+ * Board component renders the main Kanban board UI, including columns for Backlog, In Progress, and Done.
+ * Handles drag-and-drop, filtering, searching, and displays sync status.
+ * Uses Zustand for state management and polling for live updates.
+ */
 import React, { useMemo } from 'react';
 import { DndContext, DragEndEvent } from '@dnd-kit/core';
 
@@ -49,7 +54,11 @@ const Board: React.FC = () => {
   }
 , [issues, searchTerm, filters]);
 
-const handleDragEnd = (event: DragEndEvent) => {
+  /**
+   * Handles drag-and-drop end event to move issues between columns.
+   * @param event DragEndEvent from dnd-kit
+   */
+  const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!active || !over) return;
 

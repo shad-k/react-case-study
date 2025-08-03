@@ -1,3 +1,8 @@
+/**
+ * IssueDetail component displays detailed information about a single issue.
+ * Allows admin users to mark issues as resolved.
+ * Fetches issue data if not present in store and updates recent issues.
+ */
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { currentUser } from '../constants/currentUser';

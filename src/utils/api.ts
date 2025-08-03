@@ -18,6 +18,11 @@ export const mockUpdateIssue = (issueId: string, updates: any) => {
     });
 };
 
+/**
+ * Simulates fetching a single issue by ID from the server
+ * @param issueId The ID of the issue to fetch
+ * @returns Promise resolving to the issue
+ */
 export const mockFetchIssueById = (issueId: string) => {
     return new Promise(resolve => {
         setTimeout(() => {

@@ -1,3 +1,7 @@
+/**
+ * Settings component allows users to configure polling interval for issue updates.
+ * Displays a form and a toast notification on save.
+ */
 import React, { useEffect, useState } from 'react';
 import useAppStore from '../store/useAppStore';
 

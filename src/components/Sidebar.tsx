@@ -1,3 +1,6 @@
+/**
+ * Sidebar component displays a list of recently viewed issues for quick navigation.
+ */
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAppStore from '../store/useAppStore';

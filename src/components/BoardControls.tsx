@@ -1,3 +1,7 @@
+/**
+ * BoardControls component provides search and filter controls for the board.
+ * Allows filtering by assignee and severity, and resetting filters.
+ */
 import React from 'react';
 import { useMemo } from 'react';
 import useAppStore from '../store/useAppStore';
