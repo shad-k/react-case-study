@@ -256,6 +256,7 @@ nav {
   text-align: left;
   padding: 0;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .recent-link:hover {

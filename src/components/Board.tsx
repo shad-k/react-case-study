@@ -97,10 +97,10 @@ const Board: React.FC = () => {
       </div>
       <Sidebar />
       {updateError && (
-  <div className="toast-container">
-    <div className="toast">{updateError}</div>
-  </div>
-)}
+        <div className="toast-container">
+          <div className="toast">{updateError}</div>
+        </div>
+      )}
     </div>
   );
 };
